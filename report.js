@@ -20,13 +20,13 @@ function makeExpensePDF(g){
  startPage();
  text(g.name,{size:31,bold:true,gap:5});
  text('報告日期：'+today()+'  ·  '+g.members.length+' 位成員  ·  '+g.expenses.length+' 筆洗費',{size:15,color:'#63736d'});
- heading('結算總覽');pair('總洗費（含扣款）',fmt(total),{bold:true,size:21,color:'#143e36'});pair('待結算金額',fmt(pending.reduce((s,p)=>s+p.amount,0)),{bold:true});pair('建議找數次數',pending.length+' 次');
- heading('最終找數方案');
+ heading('A. 結算總覽');pair('總洗費（含扣款）',fmt(total),{bold:true,size:21,color:'#143e36'});
+ heading('B. 最終找數方案');
  if(!pending.length)text('目前沒有未完成嘅找數。',{color:'#63736d'});else for(const p of pending)pair(member(p.from)+'  畀  '+member(p.to),fmt(p.amount),{bold:true,color:'#143e36'});
- heading('各人已付／應付');
+ heading('C. 各人已付／應付');
  if(!rows.length)text('未有成員',{color:'#63736d'});
  for(const m of rows){ensure(100);pair(m.name,(m.balance>0?'應收 ':m.balance<0?'應畀 ':'已平衡 ')+fmt(Math.abs(m.balance)),{bold:true,color:m.balance<0?'#b34c36':'#236b4b'});pair('已付（代付）',fmt(m.paid),{indent:12});pair('應分攤洗費',fmt(m.owed),{indent:12});if(m.mahjong)pair('麻將淨輸贏',signedMoney(m.mahjong),{indent:12});itemRule()}
- heading('洗費明細');
+ heading('D. 洗費明細');
  if(!g.expenses.length)text('未有洗費紀錄',{color:'#63736d'});
  const ordered=[...g.expenses].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  for(const [i,e] of ordered.entries()){
